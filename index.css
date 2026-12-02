@@ -282,3 +282,109 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .texto-entra { animation: none; }
 }
+
+
+/* ─── Producto nutri: el panel dibujado adentro de la landing ─── */
+/* Los mismos tokens que Nutritionist/src/styles/tokens.css, para que lo que
+   se ve acá sea lo que la nutricionista encuentra al entrar. */
+.panel-nutri {
+  --p-bg: #edf4f2;
+  --p-surface: #fcfcfc;
+  --p-tint: #f6faf9;
+  --p-sunken: #e3f2ef;
+  --p-border: #c8dcd8;
+  --p-line: rgba(12, 75, 69, 0.12);
+  --p-text: #1f2937;
+  --p-soft: #374151;
+  --p-faint: #5f6b7a;
+  --p-brand: #146b63;
+  --p-brand-soft: rgba(20, 107, 99, 0.1);
+  --p-on-brand: #fcfcfc;
+  --p-ok: #3f7d52;
+  --p-ok-soft: rgba(63, 125, 82, 0.13);
+  --p-warn: #946a1c;
+  --p-warn-soft: rgba(184, 134, 46, 0.16);
+  --p-danger: #b0463c;
+  --p-danger-soft: rgba(176, 70, 60, 0.12);
+  --p-carb: #00897b;
+  --p-prot: #eb6834;
+  --p-fat: #6250d6;
+  --p-tono-fondo: 20%;
+  --p-tono-tinta: 58%;
+  --p-sombra: 0 1px 2px rgba(12, 75, 69, 0.06), 0 4px 10px -2px rgba(12, 75, 69, 0.08);
+  --p-sombra-lateral: 6px 0 18px -8px rgba(12, 75, 69, 0.16);
+  color: var(--p-text);
+}
+
+/* Adentro, cada tarjeta se levanta apenas del lienzo y el menú queda por encima del contenido. */
+.panel-tarjeta { box-shadow: var(--p-sombra); }
+.panel-lateral { box-shadow: var(--p-sombra-lateral); }
+
+/* La ventana del producto flota: una sombra corta que la apoya, una media que
+   la separa y una larga que le da altura. Nada de degradé en la ventana. */
+.panel-profundo {
+  box-shadow:
+    0 0 0 1px rgba(12, 75, 69, 0.05),
+    0 2px 4px rgba(12, 75, 69, 0.06),
+    0 12px 24px -6px rgba(12, 75, 69, 0.14),
+    0 36px 64px -16px rgba(12, 75, 69, 0.26),
+    0 80px 140px -40px rgba(12, 75, 69, 0.42);
+}
+
+@media (prefers-color-scheme: dark) {
+  .panel-nutri {
+    --p-bg: #0e1a18;
+    --p-surface: #152422;
+    --p-tint: #1b2e2b;
+    --p-sunken: #0b1513;
+    --p-border: #26413c;
+    --p-line: rgba(255, 255, 255, 0.1);
+    --p-text: #f1f1f1;
+    --p-soft: #bfcfcc;
+    --p-faint: #93a8a4;
+    --p-brand: #6fc2b8;
+    --p-brand-soft: rgba(111, 194, 184, 0.16);
+    --p-on-brand: #0b1513;
+    --p-ok: #6fb486;
+    --p-ok-soft: rgba(95, 162, 116, 0.18);
+    --p-warn: #d8a548;
+    --p-warn-soft: rgba(216, 165, 72, 0.16);
+    --p-danger: #d98478;
+    --p-danger-soft: rgba(208, 116, 104, 0.18);
+    --p-carb: #26a596;
+    --p-prot: #d95926;
+    --p-fat: #9085e9;
+    --p-tono-fondo: 30%;
+    --p-tono-tinta: 42%;
+    --p-sombra: 0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 14px -4px rgba(0, 0, 0, 0.45);
+    --p-sombra-lateral: 8px 0 22px -10px rgba(0, 0, 0, 0.6);
+  }
+  .panel-profundo {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 2px 4px rgba(0, 0, 0, 0.4),
+      0 14px 28px -6px rgba(0, 0, 0, 0.5),
+      0 40px 72px -16px rgba(0, 0, 0, 0.6),
+      0 90px 160px -40px rgba(0, 0, 0, 0.75);
+  }
+}
+
+/* Un turno o una etiqueta teñidos con el color de su tipo: el mismo tono se
+   mezcla con la superficie y con el texto, y se lee en claro y en oscuro. */
+.panel-tono {
+  background: color-mix(in srgb, var(--tono) var(--p-tono-fondo), var(--p-surface));
+  color: color-mix(in srgb, var(--tono) var(--p-tono-tinta), var(--p-text));
+}
+
+/* Cambio de pantalla adentro del panel. */
+@keyframes panel-entra {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.panel-entra {
+  animation: panel-entra 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel-entra { animation: none; }
+}

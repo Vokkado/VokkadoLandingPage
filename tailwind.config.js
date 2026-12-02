@@ -53,6 +53,29 @@ export default {
           deep: '#0B1513',
           card: '#152422',
         },
+        // El panel de Vokkado nutri dibujado adentro de la landing. Los valores
+        // viven en index.css (.panel-nutri) y son los tokens de la web real,
+        // así el claro y el oscuro salen de un solo lugar.
+        panel: {
+          bg: 'var(--p-bg)',
+          surface: 'var(--p-surface)',
+          tint: 'var(--p-tint)',
+          sunken: 'var(--p-sunken)',
+          border: 'var(--p-border)',
+          line: 'var(--p-line)',
+          text: 'var(--p-text)',
+          soft: 'var(--p-soft)',
+          faint: 'var(--p-faint)',
+          brand: 'var(--p-brand)',
+          'brand-soft': 'var(--p-brand-soft)',
+          'on-brand': 'var(--p-on-brand)',
+          ok: 'var(--p-ok)',
+          'ok-soft': 'var(--p-ok-soft)',
+          warn: 'var(--p-warn)',
+          'warn-soft': 'var(--p-warn-soft)',
+          danger: 'var(--p-danger)',
+          'danger-soft': 'var(--p-danger-soft)',
+        },
         alternative: '#A7BECE',
         // Ojo: al definir `neutral` acá se reemplaza la paleta numérica de
         // Tailwind entera. Por eso no existen neutral-100, neutral-200, etc.
