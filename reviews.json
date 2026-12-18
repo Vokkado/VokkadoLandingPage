@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-17T15:42:04.012Z",
+  "updatedAt": "2026-12-18T15:40:49.331Z",
   "reviews": [
+    {
+      "id": "apple-uy-14922414214",
+      "source": "app_store",
+      "author": "Vero D.",
+      "rating": 5,
+      "title": "Muy útil",
+      "text": "Es muy útil a la hora de hacer las compras",
+      "date": "2026-12-16T17:28:54-07:00"
+    },
     {
       "id": "google-d412555c-efab-49ce-ab32-987ef998eb3d",
       "source": "google_play",
